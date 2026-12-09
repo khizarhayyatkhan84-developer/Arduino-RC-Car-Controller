@@ -1,0 +1,119 @@
+// --- Pin Definitions ---
+// Motors (L298N)
+const int driveIN3 = 5;  // D5
+const int driveIN4 = 6;  // D6
+const int steerIN1 = 7;  // D7
+const int steerIN2 = 8;  // D8
+
+// Lights (PWM Pins)
+const int headLights = 9; // D9 (White LEDs) - Moved from D2 to D9
+const int backLights = 3; // D3 (Red LEDs)
+
+// --- Variables ---
+char command;
+bool isNightMode = false; // Default Day Mode
+
+void setup() {
+  Serial.begin(9600);
+  
+  // Set Motor Pins as Output
+  pinMode(driveIN3, OUTPUT);
+  pinMode(driveIN4, OUTPUT);
+  pinMode(steerIN1, OUTPUT);
+  pinMode(steerIN2, OUTPUT);
+  
+  // Set Light Pins as Output
+  pinMode(headLights, OUTPUT);
+  pinMode(backLights, OUTPUT);
+  
+  stopAll(); // Shuru mein sab band
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    command = Serial.read();
+    
+    // Mode Switching Commands
+    if (command == 'D' || command == 'd') { 
+      isNightMode = false; 
+      if(!isMoving()) stopAll(); // Update lights based on new mode
+    }
+    if (command == 'N' || command == 'n') { 
+      isNightMode = true; 
+      if(!isMoving()) stopAll(); // Update lights based on new mode
+    }
+    
+    // Movement Commands
+    if (command == 'F' || command == 'f') { forward(); } 
+    else if (command == 'B' || command == 'b') { backward(); } 
+    else if (command == 'L' || command == 'l') { turnLeft(); } 
+    else if (command == 'R' || command == 'r') { turnRight(); } 
+    else if (command == 'S' || command == 's') { stopAll(); }
+  }
+}
+
+// --- Movement Functions ---
+void forward() {
+  // Motor Forward
+  digitalWrite(driveIN3, HIGH); digitalWrite(driveIN4, LOW);
+  
+  if (!isNightMode) {
+    // DAY MODE: Headlights 100%, Backlights OFF
+    digitalWrite(headLights, HIGH);
+    digitalWrite(backLights, LOW);
+  } else {
+    // NIGHT MODE: Headlights 100% (High Beam), Backlights 20% (Low Beam)
+    analogWrite(headLights, 255);
+    analogWrite(backLights, 50); 
+  }
+}
+
+void backward() {
+  // Motor Backward
+  digitalWrite(driveIN3, LOW); digitalWrite(driveIN4, HIGH);
+  
+  if (!isNightMode) {
+    // DAY MODE: Headlights OFF, Backlights 100%
+    digitalWrite(headLights, LOW);
+    digitalWrite(backLights, HIGH);
+  } else {
+    // NIGHT MODE: Backlights 100% (High Beam), Headlights 20% (Low Beam)
+    analogWrite(headLights, 50);
+    analogWrite(backLights, 255);
+  }
+}
+
+void turnLeft() {
+  digitalWrite(steerIN1, HIGH); digitalWrite(steerIN2, LOW);
+  delay(250); // Steering pulse duration
+  digitalWrite(steerIN1, LOW); digitalWrite(steerIN2, LOW);
+}
+
+void turnRight() {
+  digitalWrite(steerIN1, LOW); digitalWrite(steerIN2, HIGH);
+  delay(250);
+  digitalWrite(steerIN1, LOW); digitalWrite(steerIN2, LOW);
+}
+
+void stopAll() {
+  // Motors Stop
+  digitalWrite(driveIN3, LOW); digitalWrite(driveIN4, LOW);
+  digitalWrite(steerIN1, LOW); digitalWrite(steerIN2, LOW);
+  
+  if (!isNightMode) {
+    // DAY MODE: Sab lights OFF
+    digitalWrite(headLights, LOW);
+    digitalWrite(backLights, LOW);
+  } else {
+    // NIGHT MODE: Headlights 20% (Low Beam ON for safety), Backlights OFF
+    analogWrite(headLights, 50);
+    digitalWrite(backLights, LOW);
+  }
+}
+
+// Helper function to check if car is moving (optional logic improvement)
+bool isMoving() {
+  // This is a simple placeholder. In this specific code structure, 
+  // we handle lights inside forward/backward/stop directly.
+  return false; 
+}

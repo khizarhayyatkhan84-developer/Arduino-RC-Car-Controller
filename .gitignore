@@ -1,0 +1,6 @@
+# Downloaded compilers and build output (re-creatable, ~900 MB)
+work/tools/
+work/tests/build/
+__pycache__/
+*.pyc
+.claude/

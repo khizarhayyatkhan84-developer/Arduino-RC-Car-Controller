@@ -1,0 +1,70 @@
+PASS  fw_startup_everything_off_and_pins_configured
+PASS  fw_F_forward
+PASS  fw_B_backward
+PASS  fw_S_stops_drive_and_steering
+PASS  fw_L_is_a_250ms_pulse
+PASS  fw_R_is_a_250ms_pulse
+PASS  fw_L_then_R_switches_direction
+PASS  fw_F_then_B_switches_direction
+PASS  fw_lowercase_commands_accepted
+PASS  fw_night_mode_lights_in_every_state
+PASS  fw_mode_change_while_moving_does_not_stop_the_car
+PASS  fw_mode_commands_do_not_feed_the_timeout
+PASS  fw_invalid_characters_ignored_and_do_not_feed_timeout
+PASS  fw_timeout_stops_drive_after_600ms
+PASS  fw_timeout_in_night_mode_leaves_low_headlights
+PASS  fw_heartbeat_keeps_driving_then_timeout
+PASS  fw_steering_held_by_heartbeat_then_released
+PASS  fw_steering_never_gaps_while_held
+PASS  fw_steering_pulse_while_driving_keeps_drive_on
+PASS  fw_SF_releases_steering_and_keeps_driving
+PASS  fw_SL_stops_drive_and_keeps_steering
+PASS  fw_millis_rollover
+PASS  fw_fuzz_never_drives_both_sides_and_always_stops
+PASS  app_initialize_sets_status_mode_and_asks_permission
+PASS  app_nothing_is_sent_while_disconnected
+PASS  app_before_picking_handles_bluetooth_problems
+PASS  app_connect_success_sends_stop_and_mode
+PASS  app_connect_failure_is_reported_and_not_shown_as_connected
+PASS  app_empty_selection_does_nothing
+PASS  app_hold_and_release_each_direction
+PASS  app_drive_and_steer_together
+PASS  app_stop_button_clears_everything
+PASS  app_day_night_switch
+PASS  app_disconnect_button_stops_then_closes
+PASS  app_link_loss_is_detected_and_reported_once
+PASS  app_link_loss_while_idle_is_detected_by_heartbeat
+PASS  app_reconnect_after_loss_starts_clean
+PASS  app_picking_again_while_connected_stops_first
+PASS  app_held_command_is_dropped_after_the_app_was_paused
+PASS  app_other_errors_are_shown
+PASS  app_only_protocol_letters_are_ever_sent
+PASS  e2e_hold_forward_then_release
+PASS  e2e_steer_while_driving
+PASS  e2e_link_loss_stops_the_car_within_timeout
+PASS  e2e_app_paused_while_holding
+PASS  fw_startup_everything_off_and_pins_configured [D0/D1 build]
+PASS  fw_F_forward [D0/D1 build]
+PASS  fw_B_backward [D0/D1 build]
+PASS  fw_S_stops_drive_and_steering [D0/D1 build]
+PASS  fw_L_is_a_250ms_pulse [D0/D1 build]
+PASS  fw_R_is_a_250ms_pulse [D0/D1 build]
+PASS  fw_L_then_R_switches_direction [D0/D1 build]
+PASS  fw_F_then_B_switches_direction [D0/D1 build]
+PASS  fw_lowercase_commands_accepted [D0/D1 build]
+PASS  fw_night_mode_lights_in_every_state [D0/D1 build]
+PASS  fw_mode_change_while_moving_does_not_stop_the_car [D0/D1 build]
+PASS  fw_mode_commands_do_not_feed_the_timeout [D0/D1 build]
+PASS  fw_invalid_characters_ignored_and_do_not_feed_timeout [D0/D1 build]
+PASS  fw_timeout_stops_drive_after_600ms [D0/D1 build]
+PASS  fw_timeout_in_night_mode_leaves_low_headlights [D0/D1 build]
+PASS  fw_heartbeat_keeps_driving_then_timeout [D0/D1 build]
+PASS  fw_steering_held_by_heartbeat_then_released [D0/D1 build]
+PASS  fw_steering_never_gaps_while_held [D0/D1 build]
+PASS  fw_steering_pulse_while_driving_keeps_drive_on [D0/D1 build]
+PASS  fw_SF_releases_steering_and_keeps_driving [D0/D1 build]
+PASS  fw_SL_stops_drive_and_keeps_steering [D0/D1 build]
+PASS  fw_millis_rollover [D0/D1 build]
+PASS  fw_fuzz_never_drives_both_sides_and_always_stops [D0/D1 build]
+
+68 run, 68 passed, 0 failed
